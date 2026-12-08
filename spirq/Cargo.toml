@@ -6,7 +6,6 @@ edition = "2018"
 license = "MIT OR Apache-2.0"
 description = "Light weight SPIR-V query utility for graphics."
 repository = "https://github.com/PENGUINLIONG/spirq-rs"
-homepage = "https://github.com/PENGUINLIONG/spirq-rs"
 documentation = "https://docs.rs/spirq"
 categories = ["graphics"]
 readme = "README.md"
@@ -20,7 +19,6 @@ maintenance = { status = "actively-developed" }
 [dependencies]
 spq-core = "1.0.6"
 num-traits = "0.2"
-num-derive = "0.4"
 fnv = "1.0.7"
 ordered-float = "4.2"
 

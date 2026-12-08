@@ -46,7 +46,7 @@ macro_rules! define_ops {
     };
 }
 
-// Be aware that the order of the read methods is important.
+// Read operands in order, including those reflection doesn't use.
 define_ops! {
     OpExtInstImport {
         instr_set_id: InstrId = read_u32(),
@@ -62,12 +62,6 @@ define_ops! {
         exec_model: ExecutionModel = read_enum(),
         func_id: FunctionId = read_u32(),
         name: &'a str = read_str(),
-    }
-
-    OpExecutionModeCommonSPQ {
-        func_id: FunctionId = read_u32(),
-        execution_mode: ExecutionMode = read_enum(),
-        params: &'a [u32] = read_list(),
     }
 
     OpName {
@@ -155,38 +149,7 @@ define_ops! {
     }
     OpTypeForwardPointer {
         ty_id: TypeId = read_u32(),
-        store_cls: StorageClass = read_enum(),
-    }
-    OpConstantTrue {
-        ty_id: TypeId = read_u32(),
-        const_id: ConstantId = read_u32(),
-    }
-    OpConstantFalse {
-        ty_id: TypeId = read_u32(),
-        const_id: ConstantId = read_u32(),
-    }
-    OpConstant {
-        ty_id: TypeId = read_u32(),
-        const_id: ConstantId = read_u32(),
-        value: &'a [u32] = read_list(),
-    }
-    OpSpecConstantTrue {
-        ty_id: TypeId = read_u32(),
-        spec_const_id: SpecConstantId = read_u32(),
-    }
-    OpSpecConstantFalse {
-        ty_id: TypeId = read_u32(),
-        spec_const_id: SpecConstantId = read_u32(),
-    }
-    OpSpecConstant {
-        ty_id: TypeId = read_u32(),
-        spec_const_id: SpecConstantId = read_u32(),
-        value: &'a [u32] = read_list(),
-    }
-    OpSpecConstantComposite {
-        ty_id: TypeId = read_u32(),
-        spec_const_id: SpecConstantId = read_u32(),
-        value: &'a [SpecConstantId] = read_list(),
+        _store_cls: StorageClass = read_enum(),
     }
     OpVariable {
         ty_id: TypeId = read_u32(),
@@ -195,12 +158,12 @@ define_ops! {
     }
 
     OpFunction {
-        return_ty_id: TypeId = read_u32(),
+        _return_ty_id: TypeId = read_u32(),
         func_id: TypeId = read_u32(),
     }
     OpFunctionCall {
-        return_ty_id: TypeId = read_u32(),
-        return_id: InstrId = read_u32(),
+        _return_ty_id: TypeId = read_u32(),
+        _return_id: InstrId = read_u32(),
         func_id: FunctionId = read_u32(),
     }
     OpCooperativeMatrixPerElementOpNV {
@@ -217,15 +180,15 @@ define_ops! {
         func_id: FunctionId = read_u32(),
     }
     OpLoad {
-        return_ty_id: TypeId = read_u32(),
-        return_id: InstrId = read_u32(),
+        _return_ty_id: TypeId = read_u32(),
+        _return_id: InstrId = read_u32(),
         var_id: VariableId = read_u32(),
     }
     OpStore {
         var_id: VariableId = read_u32(),
     }
     OpAccessChain {
-        var_ty_id: TypeId = read_u32(),
+        _var_ty_id: TypeId = read_u32(),
         var_id: VariableId = read_u32(),
         accessed_var_id: VariableId = read_u32(),
     }
@@ -242,27 +205,6 @@ define_ops! {
         ty_id: TypeId = read_u32(),
         spec_const_id: SpecConstantId = read_u32(),
         opcode: u32 = read_u32(),
-    }
-    OpSpecConstantUnaryOpCommonSPQ {
-        ty_id: TypeId = read_u32(),
-        spec_const_id: SpecConstantId = read_u32(),
-        opcode: u32 = read_u32(),
-        a_id: SpecConstantId = read_u32(),
-    }
-    OpSpecConstantBinaryOpCommonSPQ {
-        ty_id: TypeId = read_u32(),
-        spec_const_id: SpecConstantId = read_u32(),
-        opcode: u32 = read_u32(),
-        a_id: SpecConstantId = read_u32(),
-        b_id: SpecConstantId = read_u32(),
-    }
-    OpSpecConstantTertiaryOpCommonSPQ {
-        ty_id: TypeId = read_u32(),
-        spec_const_id: SpecConstantId = read_u32(),
-        opcode: u32 = read_u32(),
-        a_id: SpecConstantId = read_u32(),
-        b_id: SpecConstantId = read_u32(),
-        c_id: SpecConstantId = read_u32(),
     }
     OpTypeRayQueryKHR {
         ty_id: TypeId = read_u32(),

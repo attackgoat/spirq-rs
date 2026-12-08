@@ -8,7 +8,7 @@ pub trait Inspector {
 
     /// Chain two inspectors together. The second inspector will be called after
     /// the first one.
-    fn chain<'a, I2: Inspector>(&'a mut self, second: &'a mut I2) -> Chain<Self, I2>
+    fn chain<'a, I2: Inspector>(&'a mut self, second: &'a mut I2) -> Chain<'a, Self, I2>
     where
         Self: Sized,
     {
